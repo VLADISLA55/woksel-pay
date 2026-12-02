@@ -1,1 +1,123 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woksel Pay — Official</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:#fff;
+ font-family:Segoe UI,Arial,sans-serif;
+}
+header{
+ padding:25px 8%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #1c2940;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:#48bfff}
+nav a{color:#aabbd3;text-decoration:none;margin-left:22px}
+.hero{
+ min-height:570px;padding:110px 8%;
+ background:radial-gradient(ellipse at 80% 30%,#173c70,transparent 55%);
+}
+.label{color:#48bfff;letter-spacing:4px;font-size:13px}
+h1{font-size:clamp(42px,7vw,75px);line-height:1.05;margin:20px 0}
+.hero p{font-size:19px;color:#aabbd3;max-width:600px;line-height:1.7}
+.buttons{display:flex;gap:15px;flex-wrap:wrap;margin-top:35px}
+.btn{
+ display:inline-block;padding:16px 25px;border-radius:10px;
+ text-decoration:none;font-weight:bold;
+}
+.download{background:#278aff;color:white}
+.github{border:1px solid #40516e;color:white}
+section{padding:65px 8%}
+h2{font-size:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{
+ background:#111c30;border:1px solid #263751;
+ padding:27px;border-radius:15px;
+}
+.card h3{color:#65c8ff}
+.card p{color:#aabbd3;line-height:1.6}
+.notice{
+ background:#211e14;border:1px solid #75602c;
+ color:#f1d99c;padding:18px;border-radius:12px;
+ line-height:1.6;
+}
+footer{
+ padding:30px 8%;border-top:1px solid #1c2940;
+ color:#8292aa;font-size:13px;
+}
+@media(max-width:600px){
+ header{padding:20px 5%}nav{display:none}
+ .hero{padding:75px 5%}
+ section{padding:45px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">WOKSEL <span>PAY</span></div>
+ <nav>
+  <a href="#features">Возможности</a>
+  <a href="#download">Скачать</a>
+  <a href="https://github.com/VLADISLA55/woksel-pay">GitHub</a>
+ </nav>
+</header>
+
+<div class="hero">
+ <div class="label">WOKSEL PAY · WINDOWS APP</div>
+ <h1>Твой терминал.<br><span style="color:#48bfff">Твой контроль.</span></h1>
+ <p>
+  Woksel Pay — настольное демонстрационное приложение
+  с интерфейсом терминала, историей тестовых операций
+  и локальной аналитикой.
+ </p>
+ <div class="buttons" id="download">
+  <a class="btn download" href="https://github.com/VLADISLA55/woksel-pay/releases/latest/download/Woksel%20Pay-5.0.0%20Setup.exe">
+   ↓ Скачать Woksel Pay
+  </a>
+  <a class="btn github" href="https://github.com/VLADISLA55/woksel-pay/releases">
+   Все версии
+  </a>
+ </div>
+</div>
+
+<section id="features">
+ <h2>Возможности</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>▣ Терминал</h3>
+   <p>Демонстрационный интерфейс кассового терминала.</p>
+  </div>
+  <div class="card">
+   <h3>↗ Аналитика</h3>
+   <p>История тестовых операций и локальные отчёты.</p>
+  </div>
+  <div class="card">
+   <h3>◈ Woksel Wallet</h3>
+   <p>Макет электронного кошелька для демонстрации интерфейса.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="notice">
+  <b>Важно:</b> Woksel Pay — демонстрационный проект.
+  Он не является банком или платёжной системой,
+  не подключается к банковским системам и не выполняет
+  реальные платежи. Не вводите настоящие банковские данные.
+ </div>
+</section>
+
+<footer>
+ © 2026 Woksel Pay. Независимый программный проект.
+</footer>
+
+</body>
+</html>
+
