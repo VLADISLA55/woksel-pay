@@ -4,70 +4,340 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Woksel Pay — Official</title>
+<meta name="theme-color" content="#080b14">
+<title>WOKSEL PAY — Digital Finance Experience</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#fff;font-family:Segoe UI,Arial,sans-serif}
-header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2940}
-.logo{font-size:25px;font-weight:900;letter-spacing:3px}
-.logo span{color:#48bfff}
-nav a{color:#aabbd3;text-decoration:none;margin-left:22px}
-.hero{min-height:570px;padding:110px 8%;background:radial-gradient(ellipse at 80% 30%,#173c70,transparent 55%)}
-.label{color:#48bfff;letter-spacing:4px;font-size:13px}
-h1{font-size:clamp(42px,7vw,75px);line-height:1.05;margin:20px 0}
-.hero p{font-size:19px;color:#aabbd3;max-width:600px;line-height:1.7}
-.buttons{display:flex;gap:15px;flex-wrap:wrap;margin-top:35px}
-.btn{display:inline-block;padding:16px 25px;border-radius:10px;text-decoration:none;font-weight:bold}
-.download{background:#278aff;color:white}
-.github{border:1px solid #40516e;color:white}
-section{padding:65px 8%}
-h2{font-size:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#111c30;border:1px solid #263751;padding:27px;border-radius:15px}
-.card h3{color:#65c8ff}
-.card p{color:#aabbd3;line-height:1.6}
-.notice{background:#211e14;border:1px solid #75602c;color:#f1d99c;padding:18px;border-radius:12px;line-height:1.6}
-footer{padding:30px 8%;border-top:1px solid #1c2940;color:#8292aa;font-size:13px}
-@media(max-width:600px){header{padding:20px 5%}nav{display:none}.hero{padding:75px 5%}section{padding:45px 5%}}
+:root{
+ --bg:#080b14;
+ --panel:#101827;
+ --panel2:#131f32;
+ --blue:#397dff;
+ --cyan:#4ce1ff;
+ --text:#f4f7ff;
+ --muted:#98a8c2;
+ --border:rgba(142,174,220,.14);
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Segoe UI,Arial,sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(ellipse at 75% 10%,#14376a55,transparent 40%),
+ radial-gradient(ellipse at 10% 55%,#123c5340,transparent 40%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#080b14dd;backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ min-height:76px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--cyan)}
+.links{display:flex;align-items:center;gap:28px}
+.links a{font-size:14px;color:var(--muted);transition:.2s}
+.links a:hover{color:white}
+.navbtn{
+ background:var(--blue);padding:11px 17px;
+ border-radius:10px;font-weight:700;font-size:13px;
+}
+.menu{display:none;background:none;color:white;border:0;font-size:26px}
+.hero{
+ min-height:650px;display:grid;
+ grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;
+ padding-top:65px;padding-bottom:70px;
+}
+.eyebrow{
+ color:var(--cyan);font-size:12px;font-weight:800;
+ letter-spacing:4px;text-transform:uppercase;
+}
+h1{font-size:clamp(46px,6vw,76px);line-height:1.02;margin:22px 0}
+.gradient{
+ background:linear-gradient(100deg,#fff,#66caff,#658cff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{font-size:18px;line-height:1.8;color:var(--muted);max-width:580px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{
+ display:inline-flex;justify-content:center;align-items:center;
+ padding:15px 22px;border-radius:12px;font-weight:800;
+ transition:.2s;cursor:pointer;border:1px solid transparent;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.primary{background:linear-gradient(110deg,#347dff,#4d9cff);box-shadow:0 12px 35px #2868df40}
+.outline{border-color:var(--border);background:#ffffff08}
+.smallnote{color:#8292ad;font-size:12px;margin-top:18px}
+.preview{
+ position:relative;padding:25px;border-radius:25px;
+ background:linear-gradient(145deg,#1c2b43,#0d1422);
+ border:1px solid #7895c533;
+ box-shadow:0 35px 100px #0008;
+ transform:perspective(900px) rotateY(-5deg);
+}
+.previewtop{display:flex;justify-content:space-between;color:#9fb1cc;font-size:12px}
+.balance{margin:35px 0 25px}
+.balance small{color:#9aacc7}
+.balance strong{display:block;font-size:38px;margin-top:7px}
+.previewgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.previewitem{
+ padding:17px;background:#ffffff0b;border:1px solid #ffffff0d;
+ border-radius:14px;
+}
+.previewitem span{font-size:12px;color:#9aacc7}
+.previewitem b{display:block;margin-top:8px;font-size:18px}
+.fakechart{
+ height:100px;margin-top:24px;display:flex;align-items:end;gap:8px;
+}
+.fakechart i{
+ flex:1;border-radius:6px 6px 0 0;
+ background:linear-gradient(#54dfff,#347dff);
+ animation:bars 1.5s ease-in-out infinite alternate;
+}
+.fakechart i:nth-child(1){height:30%}
+.fakechart i:nth-child(2){height:55%}
+.fakechart i:nth-child(3){height:42%}
+.fakechart i:nth-child(4){height:80%}
+.fakechart i:nth-child(5){height:65%}
+.fakechart i:nth-child(6){height:95%}
+.fakechart i:nth-child(7){height:75%}
+@keyframes bars{to{filter:brightness(1.5)}}
+section{padding:85px 0}
+.sectionhead{text-align:center;margin-bottom:42px}
+.sectionhead h2{font-size:clamp(30px,4vw,43px);margin:12px 0}
+.sectionhead p{color:var(--muted);max-width:620px;margin:auto;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+ padding:26px;border-radius:18px;
+ background:linear-gradient(145deg,#131e30,#0e1624);
+ border:1px solid var(--border);
+ transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:#438dff88}
+.ico{
+ width:46px;height:46px;display:grid;place-items:center;
+ border-radius:13px;background:#347dff20;color:#65cfff;font-size:22px;
+}
+.card h3{margin:20px 0 9px}
+.card p{color:var(--muted);line-height:1.7;font-size:14px}
+.tabs{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;margin:30px 0;
+}
+.tab{
+ padding:12px 19px;border-radius:10px;
+ color:var(--muted);background:#ffffff08;
+ border:1px solid var(--border);cursor:pointer;
+}
+.tab.active{background:#347dff;color:white;border-color:#347dff}
+.tabcontent{
+ max-width:850px;margin:auto;padding:32px;
+ border-radius:20px;background:var(--panel);
+ border:1px solid var(--border);
+ min-height:180px;
+}
+.tabcontent h3{font-size:24px;margin-top:0}
+.tabcontent p{color:var(--muted);line-height:1.8}
+.downloadbox{
+ text-align:center;padding:55px 25px;border-radius:25px;
+ background:radial-gradient(ellipse at 50% 0%,#2856a755,transparent 65%),#111b2c;
+ border:1px solid #426da944;
+}
+.version{
+ display:inline-block;padding:7px 13px;border-radius:30px;
+ background:#2b8cff22;color:#79caff;font-size:12px;font-weight:800;
+}
+.downloadbox h2{font-size:38px;margin:20px 0 10px}
+.downloadbox p{color:var(--muted)}
+.details{
+ display:flex;justify-content:center;gap:25px;
+ flex-wrap:wrap;color:#9aacc7;font-size:13px;margin:25px 0;
+}
+.faq{max-width:800px;margin:auto}
+details{
+ padding:20px;border-bottom:1px solid var(--border);
+}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);line-height:1.7}
+footer{border-top:1px solid var(--border);padding:35px 0;color:#8191aa}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot small{line-height:1.7}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;padding-top:75px}
+ .preview{transform:none;max-width:600px;width:100%;margin:auto}
+ .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .links{display:none;position:absolute;top:76px;left:0;right:0;
+  padding:22px;background:#0b1220;flex-direction:column;align-items:stretch}
+ .links.open{display:flex}
+ .menu{display:block}
+ .navbtn{display:none}
+ .hero{min-height:auto;padding-top:65px}
+ .cards{grid-template-columns:1fr}
+ section{padding:65px 0}
+ .preview{padding:18px}
+ .balance strong{font-size:30px}
+ .tabcontent{padding:23px}
+}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">WOKSEL <span>PAY</span></div>
- <nav>
-  <a href="#features">Возможности</a>
-  <a href="#download">Скачать</a>
-  <a href="https://github.com/VLADISLA55/woksel-pay">GitHub</a>
- </nav>
+ <div class="container nav">
+  <a class="logo" href="#">WOKSEL <span>PAY</span></a>
+  <nav class="links" id="links">
+   <a href="#features">Возможности</a>
+   <a href="#workspace">Функции</a>
+   <a href="#download">Загрузки</a>
+   <a href="#faq">FAQ</a>
+  </nav>
+  <a class="navbtn" href="#download">Скачать приложение</a>
+  <button class="menu" onclick="toggleMenu()" aria-label="Открыть меню">☰</button>
+ </div>
 </header>
 
-<div class="hero">
- <div class="label">WOKSEL PAY · WINDOWS APP</div>
- <h1>Твой терминал.<br><span style="color:#48bfff">Твой контроль.</span></h1>
- <p>Woksel Pay — настольное демонстрационное приложение с интерфейсом терминала, историей тестовых операций и локальной аналитикой.</p>
- <div class="buttons" id="download">
-  <a class="btn download" href="https://wu4xbxurcxg2uzeq.public.blob.vercel-storage.com/Woksel%20Pay-5.0.0%20Setup.exe" download>
-   ↓ Скачать Woksel Pay
-  </a>
-  <a class="btn github" href="https://github.com/VLADISLA55/woksel-pay/releases">Все версии</a>
+<main>
+<div class="container hero">
+ <div>
+  <div class="eyebrow">Next generation desktop experience</div>
+  <h1>Больше контроля.<br><span class="gradient">Больше возможностей.</span></h1>
+  <p class="lead">
+   Woksel Pay — современное демонстрационное приложение
+   с терминалом, аналитикой, историей операций и цифровым интерфейсом.
+  </p>
+  <div class="actions">
+   <a class="btn primary" href="#download">↓ Скачать Woksel Pay</a>
+   <a class="btn outline" href="#features">Изучить возможности</a>
+  </div>
+  <div class="smallnote">Windows · Версия 5.0.0 · Демонстрационный проект</div>
+ </div>
+
+ <div class="preview">
+  <div class="previewtop"><b>WOKSEL DASHBOARD</b><span>● DEMO MODE</span></div>
+  <div class="balance">
+   <small>Общий баланс тестовых операций</small>
+   <strong>₴ 24 850.00</strong>
+  </div>
+  <div class="previewgrid">
+   <div class="previewitem"><span>Операции</span><b>128</b></div>
+   <div class="previewitem"><span>Статус</span><b style="color:#55e2ae">Активен</b></div>
+  </div>
+  <div class="fakechart">
+   <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
  </div>
 </div>
 
 <section id="features">
- <h2>Возможности</h2>
- <div class="cards">
-  <div class="card"><h3>▣ Терминал</h3><p>Демонстрационный интерфейс кассового терминала.</p></div>
-  <div class="card"><h3>↗ Аналитика</h3><p>История тестовых операций и локальные отчёты.</p></div>
-  <div class="card"><h3>◈ Woksel Wallet</h3><p>Макет электронного кошелька для демонстрации интерфейса.</p></div>
+ <div class="container">
+  <div class="sectionhead">
+   <div class="eyebrow">Features</div>
+   <h2>Всё необходимое в одном месте</h2>
+   <p>Единое пространство для демонстрации интерфейсов, тестовых операций и управления данными.</p>
+  </div>
+  <div class="cards">
+   <article class="card"><div class="ico">▣</div><h3>POS Terminal</h3><p>Демонстрационный интерфейс терминала с несколькими сценариями тестовых операций.</p></article>
+   <article class="card"><div class="ico">◫</div><h3>Dashboard</h3><p>Главная панель с обзором данных и удобной навигацией между разделами.</p></article>
+   <article class="card"><div class="ico">↗</div><h3>Analytics</h3><p>Локальная аналитика, статистика и визуализация тестовых операций.</p></article>
+   <article class="card"><div class="ico">◷</div><h3>History</h3><p>История демонстрационных операций и просмотр их статусов.</p></article>
+   <article class="card"><div class="ico">◈</div><h3>Woksel Wallet</h3><p>Визуальный макет цифрового кошелька для демонстрации дизайна.</p></article>
+   <article class="card"><div class="ico">⚙</div><h3>Settings</h3><p>Настройки приложения и управление параметрами интерфейса.</p></article>
+  </div>
  </div>
 </section>
 
-<section>
- <div class="notice">
-  <b>Важно:</b> Woksel Pay — демонстрационный проект. Он не является банком или платёжной системой, не подключается к банковским системам и не выполняет реальные платежи. Не вводите настоящие банковские данные.
+<section id="workspace">
+ <div class="container">
+  <div class="sectionhead">
+   <div class="eyebrow">Workspace</div>
+   <h2>Исследуй возможности</h2>
+   <p>Переключай вкладки и знакомься с основными разделами Woksel Pay.</p>
+  </div>
+  <div class="tabs">
+   <button class="tab active" onclick="showTab(0,this)">Терминал</button>
+   <button class="tab" onclick="showTab(1,this)">Аналитика</button>
+   <button class="tab" onclick="showTab(2,this)">Кошелёк</button>
+   <button class="tab" onclick="showTab(3,this)">Настройки</button>
+  </div>
+  <div class="tabcontent" id="tabcontent">
+   <h3>▣ Демонстрационный терминал</h3>
+   <p>Интерфейс для знакомства с тестовыми сценариями оплаты. Реальные банковские карты и платежи не используются.</p>
+  </div>
  </div>
 </section>
 
-<footer>© 2026 Woksel Pay. Независимый программный проект.</footer>
+<section id="download">
+ <div class="container">
+  <div class="downloadbox">
+   <div class="eyebrow">Get Woksel Pay</div>
+   <h2>Готов попробовать?</h2>
+   <p>Установи Woksel Pay на Windows и изучи все возможности приложения.</p>
+   <div class="version">LATEST VERSION · 5.0.0</div>
+   <div class="details">
+    <span>Windows Desktop</span>
+    <span>Setup.exe</span>
+    <span>Версия 5.0.0</span>
+   </div>
+   <a class="btn primary" href="https://wu4xbxurcxg2uzeq.public.blob.vercel-storage.com/Woksel%20Pay-5.0.0%20Setup.exe">↓ Скачать установщик</a>
+   <p class="smallnote">Скачивание начнётся после нажатия на кнопку.</p>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="container">
+  <div class="sectionhead">
+   <div class="eyebrow">FAQ</div>
+   <h2>Частые вопросы</h2>
+  </div>
+  <div class="faq">
+   <details><summary>Что такое Woksel Pay?</summary><p>Это независимый демонстрационный настольный проект с интерфейсом терминала и локальными тестовыми данными.</p></details>
+   <details><summary>На какой системе работает приложение?</summary><p>Текущая сборка предназначена для Windows.</p></details>
+   <details><summary>Можно ли проводить настоящие платежи?</summary><p>Нет. Woksel Pay не подключён к банкам и платёжным системам и не выполняет реальные платежи.</p></details>
+   <details><summary>Где скачать приложение?</summary><p>Нажми кнопку «Скачать установщик» в разделе загрузки выше.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container foot">
+  <div><div class="logo">WOKSEL <span>PAY</span></div><small>© 2026 Woksel Pay. Независимый программный проект.</small></div>
+  <small>Демонстрационное ПО. Не является банком,<br>платёжной системой или финансовой организацией.</small>
+ </div>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById('links').classList.toggle('open');
+}
+document.querySelectorAll('#links a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.getElementById('links').classList.remove('open');
+ });
+});
+const tabData=[
+ ['▣ Демонстрационный терминал','Интерфейс для знакомства с тестовыми сценариями оплаты. Реальные банковские карты и платежи не используются.'],
+ ['↗ Аналитика','Просматривай статистику и визуальное представление локальных демонстрационных операций.'],
+ ['◈ Woksel Wallet','Изучи макет цифрового кошелька. Это визуальная демонстрация, а не банковская карта или настоящий счёт.'],
+ ['⚙ Настройки','Настраивай параметры приложения и знакомься с доступными возможностями интерфейса.']
+];
+function showTab(index,button){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('tabcontent').innerHTML=
+ '<h3>'+tabData[index][0]+'</h3><p>'+tabData[index][1]+'</p>';
+}
+</script>
 </body>
 </html>
